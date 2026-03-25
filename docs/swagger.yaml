@@ -1,0 +1,212 @@
+basePath: /api/v1
+definitions:
+  models.Buku:
+    properties:
+      genre:
+        example: Teknologi
+        type: string
+      id:
+        example: 1
+        type: integer
+      judul:
+        example: Pemrograman Go untuk Pemula
+        type: string
+      pengarang:
+        example: Budi Santoso
+        type: string
+      tahun:
+        example: 2023
+        type: integer
+    type: object
+  models.CreateBukuRequest:
+    properties:
+      genre:
+        example: DevOps
+        type: string
+      judul:
+        example: Belajar Docker
+        type: string
+      pengarang:
+        example: Siti Aminah
+        type: string
+      tahun:
+        example: 2024
+        type: integer
+    type: object
+  models.ErrorResponse:
+    properties:
+      message:
+        example: Buku tidak ditemukan
+        type: string
+    type: object
+  models.UpdateBukuRequest:
+    properties:
+      genre:
+        example: DevOps
+        type: string
+      judul:
+        example: Belajar Docker (Edisi Revisi)
+        type: string
+      pengarang:
+        example: Siti Aminah
+        type: string
+      tahun:
+        example: 2025
+        type: integer
+    type: object
+host: localhost:3000
+info:
+  contact:
+    email: dosen@kampus.ac.id
+    name: Dosen Pengampu
+  description: API sederhana untuk belajar Swagger (Swaggo) menggunakan Fiber. Data
+    yang digunakan adalah data statis in-memory.
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+  termsOfService: http://swagger.io/terms/
+  title: Golang Sample API - Bahan Ajar Swagger
+  version: "1.0"
+paths:
+  /buku:
+    get:
+      consumes:
+      - application/json
+      description: Mengembalikan seluruh daftar buku yang tersimpan
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.Buku'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Ambil semua data buku
+      tags:
+      - Buku
+    post:
+      consumes:
+      - application/json
+      description: Menambahkan data buku baru ke dalam sistem
+      parameters:
+      - description: Data buku yang ingin ditambahkan
+        in: body
+        name: buku
+        required: true
+        schema:
+          $ref: '#/definitions/models.CreateBukuRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.Buku'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Tambah buku baru
+      tags:
+      - Buku
+  /buku/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Menghapus data buku berdasarkan ID
+      parameters:
+      - description: ID Buku
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Hapus buku
+      tags:
+      - Buku
+    get:
+      consumes:
+      - application/json
+      description: Mengembalikan detail satu buku berdasarkan ID
+      parameters:
+      - description: ID Buku
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Buku'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Ambil buku berdasarkan ID
+      tags:
+      - Buku
+    put:
+      consumes:
+      - application/json
+      description: Mengubah data buku yang sudah ada berdasarkan ID
+      parameters:
+      - description: ID Buku
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Data buku yang ingin diupdate
+        in: body
+        name: buku
+        required: true
+        schema:
+          $ref: '#/definitions/models.UpdateBukuRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Buku'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Update data buku
+      tags:
+      - Buku
+schemes:
+- http
+swagger: "2.0"
