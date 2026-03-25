@@ -4,6 +4,108 @@
 
 ---
 
+## Apa itu Golang?
+
+**Go** (sering disebut **Golang**) adalah bahasa pemrograman **open-source** yang dikembangkan oleh Google dan dirilis pertama kali pada tahun 2009. Go dirancang untuk menjadi sederhana, efisien, dan modern — cocok untuk membangun sistem yang membutuhkan performa tinggi seperti web server, microservices, dan tools CLI.
+
+### Karakteristik Utama Go
+
+| Fitur | Penjelasan |
+|-------|------------|
+| **Compiled** | Kode Go dikompilasi langsung menjadi binary — tidak butuh runtime seperti JVM atau interpreter |
+| **Statically Typed** | Tipe data diperiksa saat kompilasi, mengurangi bug saat runtime |
+| **Garbage Collected** | Manajemen memori otomatis, tidak perlu alokasi/dealokasi manual |
+| **Concurrency Native** | Built-in goroutine dan channel untuk pemrosesan paralel yang mudah |
+| **Fast Compilation** | Waktu kompilasi sangat cepat dibanding bahasa lain |
+| **Simple Syntax** | Sintaks minimalis dan mudah dipelajari |
+
+### Mengapa Go Populer untuk Backend & API?
+
+- **Performa tinggi** — mendekati C/C++, jauh di atas Python/Ruby
+- **Single binary** — hasil kompilasi adalah 1 file binary, mudah di-deploy ke server mana pun
+- **Standard library lengkap** — sudah tersedia paket `net/http`, JSON encoding, dsb. tanpa install tambahan
+- **Ekosistem library** — dikelola dengan `go modules`, mudah install dan versioning
+- **Dipakai di industri** — Google, Uber, Dropbox, Docker, Cloudflare semuanya memakai Go di production
+
+### Go vs Bahasa Lain (Konteks API)
+
+| Aspek | Go | Python | Node.js | Java |
+|-------|----|--------|---------|------|
+| Performa | ⭐⭐⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐ |
+| Kemudahan Belajar | ⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐ |
+| Concurrency | ⭐⭐⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐⭐ |
+| Kemudahan Deploy | ⭐⭐⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐ |
+
+---
+
+## Apa itu Swagger / API Documentation?
+
+### Masalah Tanpa Dokumentasi API
+
+Bayangkan Anda membuat API dan rekan tim bertanya:
+- *"Endpoint apa saja yang ada?"*
+- *"Apa isi request body untuk POST /buku?"*
+- *"Status code apa yang dikembalikan jika data tidak ditemukan?"*
+
+Tanpa dokumentasi yang baik, setiap pertanyaan harus dijawab dengan membaca kode satu per satu — **tidak efisien dan rawan miskomunikasi**.
+
+### Swagger: Standar Dokumentasi API Modern
+
+**Swagger** (sekarang dikenal sebagai **OpenAPI Specification**) adalah standar industri untuk mendeskripsikan REST API secara terstruktur. Swagger menghasilkan:
+
+```
+  Kode Go + Annotations
+          │
+          ▼
+    swag init (CLI)
+          │
+          ▼
+   docs/ (JSON/YAML)
+          │
+          ▼
+   Swagger UI (Browser)
+   ┌──────────────────────────────┐
+   │ GET    /buku   Ambil semua  │
+   │ POST   /buku   Tambah baru  │
+   │ GET    /buku/{id}  Detail   │
+   │ PUT    /buku/{id}  Update   │
+   │ DELETE /buku/{id}  Hapus    │
+   └──────────────────────────────┘
+      ↑ Bisa langsung dicoba dari browser!
+```
+
+### Tampilan Warna di Swagger UI
+
+| Warna | Method | Fungsi |
+|-------|--------|--------|
+| 🟦 Biru | `GET` | Mengambil data |
+| 🟩 Hijau | `POST` | Membuat data baru |
+| 🟧 Oranye | `PUT` | Mengupdate data |
+| 🟥 Merah | `DELETE` | Menghapus data |
+
+### Komponen Swagger
+
+| Komponen | Penjelasan |
+|----------|------------|
+| **OpenAPI Spec** | Standar format dokumentasi API dalam JSON/YAML |
+| **Swagger UI** | Halaman web interaktif yang membaca spec dan menampilkannya |
+| **Swaggo** | Library Go untuk generate OpenAPI spec dari komentar kode |
+| **swag CLI** | Tool command-line untuk menjalankan proses generate |
+| **fiber-swagger** | Middleware Fiber untuk menyajikan Swagger UI dari server Go |
+
+### Manfaat Swagger untuk Kolaborasi
+
+| Pihak | Manfaat |
+|-------|---------|
+| **Frontend Developer** | Tahu format request/response tanpa tanya backend |
+| **Backend Developer** | Dokumentasi otomatis sinkron dengan kode |
+| **Tester / QA** | Test endpoint langsung dari browser tanpa Postman |
+| **Mahasiswa** | Belajar desain API dengan contoh nyata yang interaktif |
+
+> 💡 **Intinya:** Swagger mengubah komentar di kode Anda menjadi halaman dokumentasi API yang interaktif dan selalu up-to-date secara otomatis.
+
+---
+
 ## Daftar Isi
 
 1. [Persiapan Tools](#1-persiapan-tools)
